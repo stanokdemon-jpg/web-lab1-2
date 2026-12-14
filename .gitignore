@@ -1,0 +1,17 @@
+# Залежності та збірка
+node_modules/
+dist/
+build/
+
+# Тимчасові файли та логи
+*.tmp
+*.temp
+*.log
+
+# Налаштування редакторів
+.vscode/
+.idea/
+
+# Службові файли ОС
+.DS_Store
+Thumbs.db
