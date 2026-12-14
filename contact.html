@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Форми HTML і позиціонування CSS: реєстрація, вхід і зворотний зв'язок">
+    <meta name="keywords" content="форми, HTML, CSS, position, float, лабораторна робота">
+    <meta name="author" content="Суярко Євгеній Юрійович">
+    <title>Контакти — форми та позиціонування</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top">
+    <a class="skip-link" href="#register">Перейти до форм</a>
+
+    <!-- ===== Шапка сторінки: назва роботи + блок «Загальна інформація» ===== -->
+    <header class="page-wrap">
+        <p class="lab-bar">
+            <span>Лабораторна робота №1. Виконавець: <strong>Суярко Євгеній Юрійович, група ТР-51</strong></span>
+            <a href="index.html">← На головну</a>
+        </p>
+
+        <div class="intro">
+            <div class="intro__text">
+                <h1 class="intro__title">Форми HTML і позиціонування</h1>
+
+                <!-- Ці дві картинки обтікаються текстом (float) -->
+                <img class="intro__img intro__img--left" src="images/side1.svg"
+                     alt="Червона картинка, яку обтікає текст" loading="lazy">
+                <img class="intro__img intro__img--right" src="images/side2.svg"
+                     alt="Синя картинка, яку обтікає текст" loading="lazy">
+
+                <p>
+                    Ця сторінка створена в межах лабораторної роботи з веб-технологій.
+                    Вона показує, як працюють HTML-форми та CSS-позиціонування:
+                    <code>float</code>, <code>relative</code>, <code>absolute</code>,
+                    <code>fixed</code> і <code>sticky</code>. Тема сайту — Тарас Шевченко,
+                    тому тут можна зареєструватися, увійти або залишити відгук про сайт.
+                </p>
+                <p>
+                    Дві верхні картинки обтікаються текстом завдяки <code>float</code>.
+                    Нижня картинка розташована окремо (<code>clear: both</code>), і текст
+                    її не обтікає. Праворуч картинки накладаються одна на одну за допомогою
+                    <code>position: absolute</code> та <code>z-index</code>.
+                </p>
+                <p>
+                    Меню з вкладками «прилипає» до верху сторінки (<code>sticky</code>),
+                    форма входу відкривається в модальному вікні (<code>fixed</code>),
+                    а стрілка в правому нижньому куті завжди залишається на екрані.
+                </p>
+
+                <!-- Ця картинка НЕ обтікається текстом -->
+                <img class="intro__img intro__img--block" src="images/side3.svg"
+                     alt="Зелена картинка, яку текст не обтікає" loading="lazy">
+            </div>
+
+            <div class="intro__stack">
+                <div class="stack">
+                    <img class="stack__img stack__img--1" src="images/stack1.svg" alt="Картинка A">
+                    <img class="stack__img stack__img--2" src="images/stack2.svg" alt="Картинка B">
+                    <img class="stack__img stack__img--3" src="images/stack3.svg" alt="Картинка C">
+                    <span class="stack__label">absolute + z-index</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Меню, що прилипає до верху (position: sticky) ===== -->
+    <nav class="tabs" aria-label="Форми на сторінці">
+        <a class="tabs__link" href="#register">Форма реєстрації</a>
+        <a class="tabs__link" href="#login">Форма входу</a>
+        <a class="tabs__link" href="#feedback">Форма зворотного зв'язку</a>
+    </nav>
+
+    <main class="page-wrap">
+
+        <!-- ===== Форма реєстрації ===== -->
+        <section id="register" class="form-box form-box--register">
+            <h2 class="form-box__title">Форма реєстрації</h2>
+
+            <!-- Пароль не можна передавати методом GET, тому тут POST -->
+            <form class="form" action="#" method="post" enctype="multipart/form-data">
+                <div class="form__col">
+                    <img class="avatar" src="images/avatar.svg" width="120" height="120"
+                         alt="Аватар за замовчуванням">
+                    <div class="field">
+                        <label class="field__label" for="avatar">Фото профілю</label>
+                        <input type="file" id="avatar" name="avatar" accept="image/*">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="first-name">Ім'я</label>
+                        <input class="input" type="text" id="first-name" name="first_name"
+                               placeholder="Ім'я" required minlength="2" maxlength="40"
+                               pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ'’\- ]{2,40}"
+                               title="Лише літери, від 2 до 40 символів" autocomplete="given-name">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="last-name">Прізвище</label>
+                        <input class="input" type="text" id="last-name" name="last_name"
+                               placeholder="Прізвище" required minlength="2" maxlength="40"
+                               pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ'’\- ]{2,40}"
+                               title="Лише літери, від 2 до 40 символів" autocomplete="family-name">
+                    </div>
+
+                    <fieldset class="field field--required">
+                        <legend>Стать</legend>
+                        <label class="field__inline">
+                            <input type="radio" name="gender" value="male" required> Чоловіча
+                        </label>
+                        <label class="field__inline">
+                            <input type="radio" name="gender" value="female"> Жіноча
+                        </label>
+                    </fieldset>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="age">Вік</label>
+                        <input class="input" type="number" id="age" name="age"
+                               placeholder="Вік" required min="14" max="120" step="1">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="birthdate">Дата народження</label>
+                        <input class="input" type="date" id="birthdate" name="birthdate"
+                               required min="1900-01-01" max="2026-12-31">
+                    </div>
+                </div>
+
+                <div class="form__col">
+                    <div class="field field--required">
+                        <label class="field__label" for="country">Країна проживання</label>
+                        <select class="input" id="country" name="country" required>
+                            <option value="" selected disabled>Оберіть країну проживання</option>
+                            <optgroup label="Європа">
+                                <option value="ua">Україна</option>
+                                <option value="pl">Польща</option>
+                                <option value="de">Німеччина</option>
+                                <option value="cz">Чехія</option>
+                                <option value="gb">Велика Британія</option>
+                            </optgroup>
+                            <optgroup label="Північна Америка">
+                                <option value="us">США</option>
+                                <option value="ca">Канада</option>
+                            </optgroup>
+                            <option value="other">Інша</option>
+                        </select>
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="phone">Номер телефону</label>
+                        <input class="input" type="tel" id="phone" name="phone"
+                               placeholder="+38(0XX)XXX-XX-XX" required
+                               pattern="\+38\(0\d{2}\)\d{3}-\d{2}-\d{2}"
+                               title="Формат: +38(0XX)XXX-XX-XX" autocomplete="tel">
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="social">Соцмережа</label>
+                        <input class="input" type="url" id="social" name="social"
+                               placeholder="Посилання на соцмережу">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="email">Електронна пошта</label>
+                        <input class="input" type="email" id="email" name="email"
+                               placeholder="Ел. пошта" required autocomplete="email">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="password">Пароль</label>
+                        <input class="input" type="password" id="password" name="password"
+                               placeholder="Пароль" required minlength="8"
+                               pattern="(?=.*\d)(?=.*[A-Za-zА-Яа-яІіЇїЄєҐґ]).{8,}"
+                               title="Щонайменше 8 символів, літери та цифри"
+                               autocomplete="new-password">
+                        <span class="field__hint">Щонайменше 8 символів, літери та цифри</span>
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__inline">
+                            <input type="checkbox" name="agree" value="yes" required>
+                            Чи згодні Ви з умовами?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form__actions">
+                    <button class="btn" type="submit">Зареєструватись</button>
+                    <button class="btn btn--secondary" type="reset">Відміна</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===== Форма зворотного зв'язку ===== -->
+        <section id="feedback" class="form-box form-box--feedback">
+            <h2 class="form-box__title">Форма зворотного зв'язку</h2>
+
+            <!-- Тут для прикладу використано метод GET: дані потраплять в адресний рядок -->
+            <form class="form" action="#" method="get">
+                <div class="form__col form__col--narrow">
+                    <div class="field field--required">
+                        <label class="field__label" for="fb-name">Ім'я</label>
+                        <input class="input" type="text" id="fb-name" name="name"
+                               placeholder="Ім'я" required minlength="2" autocomplete="name">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="fb-email">Електронна пошта</label>
+                        <input class="input" type="email" id="fb-email" name="email"
+                               placeholder="Ел. пошта" required autocomplete="email">
+                    </div>
+
+                    <div class="field field--required">
+                        <label class="field__label" for="fb-topic">Тема повідомлення</label>
+                        <select class="input" id="fb-topic" name="topic" required>
+                            <option value="" selected disabled>Тема повідомлення</option>
+                            <option value="question">Запитання</option>
+                            <option value="idea">Пропозиція</option>
+                            <option value="error">Помилка на сайті</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form__col form__col--wide">
+                    <div class="field field--required">
+                        <label class="field__label" for="fb-message">Повідомлення</label>
+                        <textarea class="input" id="fb-message" name="message" rows="8"
+                                  placeholder="Повідомлення" required minlength="10"
+                                  maxlength="1000"></textarea>
+                    </div>
+                </div>
+
+                <div class="form__actions">
+                    <button class="btn" type="submit">Відправити</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===== Соцмережі ===== -->
+        <section class="socials-box" aria-labelledby="socials-title">
+            <h2 class="socials-box__title" id="socials-title">Посилання на соцмережі</h2>
+            <ul class="socials">
+                <li><a class="socials__link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Fb</a></li>
+                <li><a class="socials__link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a></li>
+                <li><a class="socials__link" href="https://telegram.org/" target="_blank" rel="noopener" aria-label="Telegram">Tg</a></li>
+                <li><a class="socials__link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">Yt</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Модальне вікно форми входу (position: fixed, відкривається через :target) ===== -->
+    <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <a class="modal__backdrop" href="#register" aria-label="Закрити вікно"></a>
+        <section class="form-box form-box--login modal__dialog">
+            <a class="modal__close" href="#register" aria-label="Закрити вікно">&times;</a>
+            <h2 class="form-box__title" id="login-title">Форма входу</h2>
+            <form action="#" method="post">
+                <div class="field field--required">
+                    <label class="field__label" for="login-name">Логін</label>
+                    <input class="input" type="text" id="login-name" name="login"
+                           placeholder="Логін" required minlength="3" autocomplete="username">
+                </div>
+                <div class="field field--required">
+                    <label class="field__label" for="login-pass">Пароль</label>
+                    <input class="input" type="password" id="login-pass" name="password"
+                           placeholder="Пароль" required minlength="8" autocomplete="current-password">
+                </div>
+                <div class="field">
+                    <label class="field__inline">
+                        <input type="checkbox" name="remember" value="yes"> Запам'ятати мене
+                    </label>
+                </div>
+                <div class="form__actions">
+                    <button class="btn" type="submit">Вхід</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <address class="site-footer__list">
+            <span>Copyright &copy; 2026</span>
+            <span>mob. +380 67 846-74-23</span>
+            <span>email: <a href="mailto:stanokdemon@gmail.com">stanokdemon@gmail.com</a></span>
+        </address>
+    </footer>
+
+    <!-- Завжди видима стрілка вгору (position: fixed) -->
+    <a class="to-top" href="#top" aria-label="Нагору">&#9650;</a>
+</body>
+</html>
