@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="380" viewBox="0 0 300 380">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#12335a"/><stop offset=".58" stop-color="#2f6db5"/>
+<stop offset=".58" stop-color="#f5c518"/><stop offset="1" stop-color="#e9a800"/></linearGradient></defs>
+<rect width="300" height="380" fill="url(#bg)"/>
+<text x="150" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#fff" letter-spacing="3">КОБЗАР</text>
+<path d="M150 212 Q100 188 42 200 L42 300 Q100 288 150 312 Z" fill="#fffbe6" stroke="#12335a" stroke-width="3"/>
+<path d="M150 212 Q200 188 258 200 L258 300 Q200 288 150 312 Z" fill="#fff6c9" stroke="#12335a" stroke-width="3"/>
+<g stroke="#8aa0b8" stroke-width="3" stroke-linecap="round">
+<path d="M60 222 Q100 214 135 228"/><path d="M60 242 Q100 234 135 248"/><path d="M60 262 Q100 254 135 268"/>
+<path d="M165 228 Q200 214 240 222"/><path d="M165 248 Q200 234 240 242"/><path d="M165 268 Q200 254 240 262"/></g>
+<path d="M232 78 C270 118 228 186 168 226 C192 170 176 118 232 78 Z" fill="#fff" stroke="#12335a" stroke-width="3"/>
+<path d="M230 82 C214 130 190 180 168 226" fill="none" stroke="#12335a" stroke-width="3"/>
+<text x="150" y="348" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#12335a" letter-spacing="2">ШЕВЧЕНКО</text>
+<text x="150" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#12335a">1814 – 1861</text></svg>
